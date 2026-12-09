@@ -1,0 +1,50 @@
+# Dawnhood ($DAWNHOOD): what it is and how to check every claim
+
+Dawnhood is a web app on Robinhood Chain (chain id 4663). A visitor makes an agent: an AI agent with its own self-custody
+wallet. The private key is generated in the visitor's browser (crypto.getRandomValues), sealed with a passphrase
+(PBKDF2-SHA256 + AES-GCM) and stored only on that device; it is never sent to Dawnhood. The agent spends only inside rules
+its owner sets (daily cap, per-action cap, allow-list), signs every transaction locally, and signs a JSON receipt (EIP-191)
+for every action. Other tools: X-ray with a Proof Score (replays a token's first hour from Robinhood Chain Transfer logs and scores
+it 0 to 100 from weighted checks), Watch, Ask (Workers AI answers from data the browser gathered), Autopilot (paper mode by default),
+Swap (LI.FI routes from the connected wallet), Rug Shield (refuses buys that break the owner's rules).
+
+## Proof you can check
+- Receipt Chain: every new receipt carries n (its number, from 0) and prev (the keccak-256 of the previous receipt's signed text, "0x0" for
+  the first). Both are inside the signed text. A whole log checks as "chain intact" or "broken at #n". Receipts made before the chain
+  existed have neither field and still verify one by one.
+- Dawn Seal: while the site is live the engine signs a snapshot of $DAWNHOOD (holders, top-10 share, listed dev wallet balances, curve progress,
+  price, block) with a published seal address. Signed text: "Dawnhood seal\n" + canonical JSON (keys sorted, no spaces), EIP-191 personal_sign.
+  Latest and history: https://dawnhood.xyz/seal · address: https://dawnhood.xyz/api/seal/key
+- Dev wallets: every wallet owned by the dev or team is listed at https://dawnhood.xyz/token before the CA goes live, with its live balance and last
+  transfers. Rule for each: "No lock. This wallet may sell at any time. Every move is public."
+- Offline verifier, one file that fetches nothing: https://dawnhood.xyz/dawn-verify.html
+- Verify in the browser: https://dawnhood.xyz/verify (receipt, whole log, seal, any personal_sign message)
+
+## REST API (JSON, https://dawnhood.xyz/api, no key needed for reads)
+- GET /api/health · GET /api/stats · GET /api/plans · GET /api/tier/{address}
+- GET /api/seal/key · GET /api/seal/latest · GET /api/seal/list?limit=20 · GET /api/devwatch
+- GET /api/agents · GET /api/agent/{address} (a public agent's receipts, with the chain status)
+- GET /api/pons/radar · GET /api/pons/coins?ca=0x…,0x… · GET /api/pons/stats
+- POST /api/rpc (allow-listed Robinhood Chain JSON-RPC relay)
+Errors are { "error": { "code", "message" } }.
+
+## MCP (read-only, https://dawnhood.xyz/mcp, JSON-RPC 2.0 over HTTP POST, 7 tools)
+balance (ETH + one ERC-20), tx (a transaction), token (name, symbol, decimals, supply), plans, stats,
+xray (a token address in, a verdict and a Proof Score 0 to 100 out, every check with its explorer link; checks that could not be read are
+left out of the score and marked unknown), seal (the latest signed Dawn Seal).
+
+## Token
+$DAWNHOOD on Robinhood Chain, made on the Pons launchpad. Contract address: on the site only in the hero of https://dawnhood.xyz (until it
+exists the hero says "CA · soon"). Holder pass: read live from the connected wallet's balance (Free 0 · Holder 1,000,000+ · Pro 5,000,000+).
+Nothing staked or locked. No revenue share.
+
+## Check it yourself
+- Re-run an X-ray on the chain, e.g. $LTNS: https://dawnhood.xyz/app#xray/0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9
+- Public agents and their signed receipts: https://dawnhood.xyz/agents
+- How the key is made and kept, how X-ray reads a launch, the API, MCP, verify and seal: https://dawnhood.xyz/docs
+- Live chain reads use public Robinhood Chain RPCs (publicnode, drpc, daybreak); the explorer is https://robinhoodchain.blockscout.com
+
+Provided as it is. Times are UTC.
+
+## Links
+Website https://dawnhood.xyz · App https://dawnhood.xyz/app · Token https://dawnhood.xyz/token · Seal https://dawnhood.xyz/seal · Docs https://dawnhood.xyz/docs

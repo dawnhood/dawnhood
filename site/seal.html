@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dawn Seal · signed snapshots of $DAWNHOOD · Dawnhood</title>
+<meta name="description" content="The Dawn Seal: our engine reads $DAWNHOOD from Robinhood Chain and Pons and signs a snapshot with a published seal address. Holders, top-10 share, dev wallets, curve and price. Anyone can check it.">
+<meta property="og:title" content="Dawn Seal · signed snapshots of $DAWNHOOD">
+<meta property="og:description" content="Holders, top-10 share, every listed dev wallet, curve progress and price, read from the chain and signed with a published seal address.">
+<meta property="og:url" content="https://dawnhood.xyz/seal">
+<link rel="canonical" href="https://dawnhood.xyz/seal">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#BDDEFD">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/caveat-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dawnhood">
+<meta property="og:image" content="https://dawnhood.xyz/assets/img/og-dawn-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dawnhood.xyz/assets/img/og-dawn-1.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=7e408358e3">
+<link rel="stylesheet" href="/assets/css/dawn.css?v=74a637a143">
+<script src="/config.js?v=b597ef2e66"></script>
+<script src="/assets/js/redirect.js?v=75e5cb28b8"></script>
+<!-- @/head -->
+<link rel="stylesheet" href="/assets/css/pages-dawn.css?v=932646ce25">
+</head>
+<body class="sy-page g-page k-page dh-page" data-hour="sky">
+<!-- @nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="dh-nav" id="nav">
+  <div class="dawn-notice" id="dawn-notice" role="status" aria-live="polite" hidden></div>
+  <div class="dh-nav__bar">
+    <a class="dh-nav__logo" href="/" aria-label="Dawnhood home"><img src="/assets/img/mark.svg?v=9e50433637" alt="" width="30" height="30"><span class="dh-nav__word">Dawnhood</span><sup class="dh-nav__sup">$DAWNHOOD</sup></a>
+    <nav class="dh-nav__r" aria-label="Main"><ul class="dh-nav__list k-nav__list">
+      <li class="dh-nav__soc"><a href="#" data-link="x" hidden>X</a></li>
+      <li class="dh-nav__soc"><a href="#" data-link="telegram" hidden>Telegram</a></li>
+      <li class="dh-nav__soc"><a href="#" data-link="github" hidden>GitHub</a></li>
+      <li class="dh-nav__pg"><a href="/verify">Verify</a></li>
+      <li class="dh-nav__pg"><a href="/docs">Docs</a></li>
+      <li class="dh-nav__pg"><a href="/app">Open the app</a></li>
+      <li class="dh-nav__w"><a class="dh-nav__btn dh-nav__btn--go" href="/app#account" data-connect data-nav-connect>Connect</a></li>
+      <li class="dh-nav__w dh-nav__acct" data-acct hidden><a class="dh-nav__btn dh-nav__addr" href="/app#account" title="Your account"><img data-wicon src="/assets/wallets/wallet-connect.svg?v=eef5dee075" alt="" width="14" height="14"><b data-short></b><small data-acct-sub></small></a><button class="dh-nav__btn" type="button" data-logout>Logout</button></li>
+      <li class="dh-nav__menu"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span class="dh-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li>
+    </ul></nav>
+  </div>
+</header>
+<div class="k-menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <ul class="k-menu__list">
+    <li><a href="/">Home <small>a new dawn</small></a></li>
+    <li><a href="/app">Agent <small>Daybreak</small></a></li>
+    <li><a href="/verify">Verify <small>First Light</small></a></li>
+    <li><a href="/seal">Seal <small>Dawn Seal</small></a></li>
+    <li><a href="/token">Token <small>Open Book</small></a></li>
+    <li><a href="/agents">Agents <small>Skyline</small></a></li>
+    <li><a href="/radar">Radar <small>Horizon</small></a></li>
+    <li><a href="/docs">Docs <small>Almanac</small></a></li>
+    <li><a href="/stats">Stats <small>live</small></a></li>
+    <li><a href="#" data-link="x" hidden>X</a></li>
+    <li><a href="#" data-link="telegram" hidden>Telegram</a></li>
+    <li><a href="#" data-link="github" hidden>GitHub</a></li>
+  </ul>
+  <aside class="k-menu__side" aria-label="About">
+    <div class="dh-card"><b>Our agent keeps its own key.</b><p>It is made and sealed in your browser, spends only inside the rules you sign, and leaves a signed receipt for every move.</p></div>
+    <div class="k-menu__go"><a class="dh-btn" href="/app">Open the app</a></div>
+  </aside>
+  <div class="k-menu__foot"><p>Robinhood Chain · chain id 4663 · times in UTC</p><a class="k-chip" href="/app#account" data-connect>Connect</a><a class="k-chip" href="/docs#keys">Where the key lives</a><a class="k-chip" href="/verify">Check a receipt</a></div>
+</div>
+<!-- @/nav -->
+<!-- @sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <filter id="oGlow" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    
+  </defs>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M8 3v4M8 15v6M16 6v3M16 17v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="7" width="6" height="8" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="9" width="6" height="8" rx="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M9 3h6M12 3v2M8.5 7h7l1 2v8l-1 2h-7l-1-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10.5c1.4 1.4 1.6 3 0 4.5-1.6-1.5-1.4-3.1 0-4.5z" fill="currentColor"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><path d="M12 8.6l3.4 3.4-3.4 3.4-3.4-3.4z" fill="currentColor"/></symbol>
+</svg>
+<!-- @/sprite -->
+<main id="main">
+<section class="dh-hero" aria-labelledby="se-t">
+  <p class="dh-hero__k dh-kick">Signed snapshots of $DAWNHOOD · EIP-191</p>
+  <h1 class="dh-hero__t" id="se-t"><span class="dh-hero__w">Seal</span><span class="dh-hero__cn dh-cn dh-cn--ul">the Dawn Seal</span></h1>
+  <div class="dh-hero__body">
+    <p class="dh-hero__p">Our engine reads $DAWNHOOD from Robinhood Chain and Pons, then signs a snapshot with a published seal address: holders, the top-10 share, every listed dev wallet, curve progress and price. Snapshots while this site is live. Anyone can check one.</p>
+    <a class="dh-round dh-round--down" href="#seal" aria-label="See the latest seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <div class="dh-hero__chips"><a class="k-chip" href="/verify">Check a seal at /verify</a><a class="k-chip" href="/docs#seal">How a seal is made</a><a class="k-chip" href="/token">Open Book · dev wallets</a></div>
+  <div class="dh-hero__art" aria-hidden="true">
+    <figure class="dh-ph dh-ph--a"><img src="/assets/pages/seal-sea.webp?v=63e872987d" alt="" width="1040" height="1300" decoding="async"><figcaption>signed, in plain daylight</figcaption></figure>
+    <figure class="dh-ph dh-ph--b"><img src="/assets/pages/seal-wax.webp?v=b01f753571" alt="" width="640" height="640" decoding="async"></figure>
+  </div>
+</section>
+<section class="dh-sec dh-sec--seal" id="seal" aria-label="The latest seal and its history">
+  <div class="seal-root" id="seal-root" aria-live="polite"></div>
+</section>
+</main>
+<!-- @footer -->
+<footer class="dh-foot" id="foot">
+  <div class="dh-foot__in">
+    <div class="dh-foot__lead">
+      <span class="dh-hand">a new dawn, on chain</span>
+      <p>Our agent trades with its own key and leaves proof for everything it does. Keys are born in your browser and never leave it. We never hold funds.</p>
+      <a class="dh-round" href="/app" aria-label="Open the app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="dh-foot__cols">
+      <nav class="dh-foot__col" aria-label="App"><h3>The app</h3><a href="/app#agent">Agent <i>Daybreak</i></a><a href="/app#ask">Ask <i>Whisper</i></a><a href="/app#xray">X-ray <i>Clear Sky</i></a><a href="/app#auto">Autopilot <i>Sunpath</i></a><a href="/app#watch">Watch <i>Lookout</i></a><a href="/app#swap">Swap <i>Turn</i></a><a href="/app#account">Holder pass <i>Day Pass</i></a></nav>
+      <nav class="dh-foot__col" aria-label="Proof"><h3>Proof</h3><a href="/verify">Verify <i>First Light</i></a><a href="/seal">Dawn Seal <i>Seal</i></a><a href="/docs#receipts">Receipts <i>Dawn Log</i></a><a href="/agents">Public agents <i>Skyline</i></a><a href="/radar">Radar <i>Horizon</i></a><a href="/stats">Stats <i>live</i></a></nav>
+      <nav class="dh-foot__col" aria-label="Learn"><h3>Learn</h3><a href="/docs">Docs <i>Almanac</i></a><a href="/docs#keys">Where the key lives</a><a href="/docs#api">API</a><a href="/token">$DAWNHOOD <i>Open Book</i></a><a href="#" data-link="x" hidden>X</a><a href="#" data-link="telegram" hidden>Telegram</a><a href="#" data-link="github" hidden>GitHub</a></nav>
+    </div>
+  </div>
+  <p class="dh-foot__word" aria-hidden="true">Dawnhood</p>
+  <span class="dh-foot__hand" aria-hidden="true">see you at first light</span>
+  <div class="dh-foot__base"><span>&copy; <span data-year>2026</span> Dawnhood · provided as it is · times in UTC</span><span>built on <b>Robinhood Chain · Pons · Blockscout · EIP-191 · Cloudflare Workers AI</b></span></div>
+</footer>
+<!-- @/footer -->
+<!-- @scripts -->
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=b8044c69ed" defer></script>
+<script src="/assets/js/dawn-notice.js?v=95c298fd53" defer></script>
+<!-- @/scripts -->
+<script src="/vendor/noble.js?v=40c140273d" defer></script>
+<script src="/assets/js/lib/agent-key.js?v=ddc5b443ec" defer></script>
+<script src="/assets/js/seal-page.js?v=241de01086" defer></script>
+</body>
+</html>
