@@ -402,7 +402,7 @@
     const wallets = ranked.filter((h) => !['curve', 'pool', 'burn', 'migrator'].includes(tagOf(h.address)));
     let t10 = 0n, t10w = 0n; ranked.slice(0, 10).forEach((h) => { t10 += h.raw; }); wallets.slice(0, 10).forEach((h) => { t10w += h.raw; });
     const holders = {
-      source, count: net.holders && net.holders.count != null ? net.holders.count : null, checked: source === 'chain' ? net.bal.size : source === 'replay' ? A.size : ranked.length,
+      source, count: net.holders && net.holders.count != null ? net.holders.count : null, held: source === 'chain' ? ranked.length : null, checked: source === 'chain' ? net.bal.size : source === 'replay' ? A.size : ranked.length,
       note: source === 'blockscout' ? 'Top holders now, from Blockscout.' : source === 'chain' ? `Balances read now, for the ${commas(net.bal.size)} addresses seen in the scanned blocks. Holders who arrived later are not counted.` : 'Balances at the end of the scanned blocks (current balances could not be read).',
       top, top10Pct: hp(t10), top10WalletsPct: hp(t10w), topWallet: wallets[0] ? { address: wallets[0].address, pct: hp(wallets[0].raw), tokens: F(wallets[0].raw), tag: tagOf(wallets[0].address), contract: top.find((h) => h.address === wallets[0].address) ? top.find((h) => h.address === wallets[0].address).contract : null } : null,
     };
@@ -574,7 +574,12 @@
       if (!h.ok) return null;
       const j = await h.json(), info = i && i.ok ? await i.json().catch(() => null) : null;
       const top = (j.items || []).slice(0, 25).map((x) => ({ address: String((x.address && x.address.hash) || '').toLowerCase(), raw: big(x.value), contract: x.address && typeof x.address.is_contract === 'boolean' ? x.address.is_contract : null })).filter((x) => isAddress(x.address) && x.raw > 0n);
-      const cnt = info && (info.holders_count != null ? info.holders_count : info.holders);
+      let cnt = info && (info.holders_count != null ? info.holders_count : info.holders);
+      if ((cnt == null || cnt === '') && top.length) {   // second source: the token counters endpoint
+        const c = await f(`${EXP}/api/v2/tokens/${ca}/counters`, { signal: ctl.signal, headers: { accept: 'application/json' } }).catch(() => null);
+        const cj = c && c.ok ? await c.json().catch(() => null) : null;
+        if (cj && cj.token_holders_count != null) cnt = cj.token_holders_count;
+      }
       return top.length ? { top, count: cnt != null && cnt !== '' ? Number(cnt) : null } : null;
     } finally { clearTimeout(t); if (signal) signal.removeEventListener('abort', on); }
   }

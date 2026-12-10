@@ -168,7 +168,11 @@
     }
     // holders + top 10
     const H = r.holders || {};
-    if (H.count != null && Number.isFinite(Number(H.count))) facts.holders = Number(H.count); else why.holders = 'the explorer gave no holder count';
+    // count: the explorer's number; else, when the chain scan covered every block from creation to now, the wallets it saw holding a balance
+    const fullScan = H.source === 'chain' && r.scan && r.scan.reachedLatest && !r.scan.partial;
+    if (H.count != null && Number.isFinite(Number(H.count))) facts.holders = Number(H.count);
+    else if (fullScan && Number.isFinite(Number(H.held))) { facts.holders = Number(H.held); notes.push(`Holder count read from the chain: ${H.held} wallets hold a balance now (every block since creation scanned).`); }
+    else why.holders = 'the explorer gave no holder count, and the chain scan did not cover every block';
     if (H.source === 'blockscout' || (H.source === 'chain' && r.scan && r.scan.reachedLatest)) facts.top10 = r2(Math.max(0, (Number(H.top10WalletsPct) || 0) - (seed ? seed.pct : 0)));
     else why.top10 = H.source === 'chain' ? 'holders who arrived after the scanned blocks are not counted' : 'balances now could not be read';
     if (r.scan && r.scan.partial) notes.push(`${(r.scan.failed || []).length} block window(s) could not be read, so some counts may be low.`);

@@ -224,7 +224,7 @@
       lastCode = '';
       const ok = rep.ok, state = (it) => (!it.sigOk ? 'bad' : it.link === 'broken' ? 'bad' : 'ok');
       const head = ok
-        ? `<div class="syv-verdict is-ok"><div><span class="sy-lbl">${I.check} ${rep.chained ? 'Chain intact' : 'Valid signatures'}</span><h2>${esc(rep.verdict)}</h2><p>${rep.chained ? 'Every receipt is signed by the agent and points to the hash of the one before it. Nothing was removed, swapped or changed inside this log.' : 'Every signature is valid. These receipts were made before the chain existed, so they cannot show that none are missing.'}</p></div></div>`
+        ? `<div class="syv-verdict is-ok"><span class="syv-mark">${I.check}</span><div><span class="sy-lbl">${I.check} ${rep.chained ? 'Chain intact' : 'Valid signatures'}</span><h2>${esc(rep.verdict)}</h2><p>${rep.chained ? 'Every receipt is signed by the agent and points to the hash of the one before it. Nothing was removed, swapped or changed inside this log.' : 'Every signature is valid. These receipts were made before the chain existed, so they cannot show that none are missing.'}</p></div></div>`
         : `<div class="syv-verdict is-bad"><span class="syv-mark">${I.x}</span><div><span class="sy-lbl">Not valid</span><h2>${esc(rep.brokenAt !== null && rep.brokenAt !== undefined ? 'Broken at #' + rep.brokenAt : 'This log does not check out')}</h2><p>${esc(rep.reason || rep.verdict)}</p></div></div>`;
       const rows = (rep.items || []).slice().sort((a, b) => (a.n === null ? 1e9 + a.i : a.n) - (b.n === null ? 1e9 + b.i : b.n)).slice(0, 400).map((it) => {
         const st = state(it);
